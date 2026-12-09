@@ -14,8 +14,12 @@ jobs:
           gradle-version: '8.9'
       - uses: android-actions/setup-android@v4
       - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - run: |
+          mkdir -p /tmp/travel-tests
+          javac -d /tmp/travel-tests app/src/main/java/com/shashiyat/travellogbook/TrackMath.java tests/TrackMathTest.java
+          java -cp /tmp/travel-tests com.shashiyat.travellogbook.TrackMathTest
       - run: gradle --no-daemon assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: MyTravelLogbook-V1.1-preview
+          name: MyTravelLogbook-V1.2-preview
           path: app/build/outputs/apk/debug/app-debug.apk

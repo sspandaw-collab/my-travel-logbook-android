@@ -1,19 +1,7 @@
-# My Travel Logbook V1.1 preview — Shashiyat
-Same applicationId com.shashiyat.travellogbook and SQLite schema as V1.0, versionCode 2. Build with JDK17, Gradle8.9, Android SDK35. The source ZIP is not an APK.
+# My Travel Logbook V1.2 preview
 
-## IMPORTANT — signing and data safety
-V1.0 was built with debug signing. The original signing key has not been verified or recovered. A new GitHub runner can generate a different debug key. Do not uninstall V1.0 or install over it until the old database has been backed up and signing checked. The V1.1 restore dialog accepts a V1.0 SQLite travel.db backup or V1.1 JSON backup; restore replaces current records transactionally. Stop GPS before exporting or restoring. An existing V1.0 database can be backed up via authorized ADB run-as for the debuggable installed app after stopping tracking and force-stopping the app; copy the resulting private file to safe local storage and verify it. Do not commit backups or signing keys to GitHub. Configure a persistent private signing key for future updates separately.
+Based on V1.1. Same application ID, database schema and tracking service. Version code 3. Use your existing permanent signing key locally; never commit key or GPS backups. GitHub Actions produces debug APK; re-sign before adb install -r. Stop GPS and export a JSON backup first.
 
-## Changes
-- GPS watchdog retries location requests after stale fixes; partial wake lock held only during active tracking, potentially increasing battery use. No guarantee of continuous tracking.
-- GAP count and straight-line endpoint displacement separately displayed; not added to measured distance.
-- Day/month report toggle, CSV and Android Print/PDF reports.
-- Optional online automatic place-name lookup and cache (off by default; sends coordinates to the device geocoder). Manual names override cache. Cache not included in backup.
-- Hindi labels on main controls, separate editable origin/destination and purpose retained.
-- JSON export and restore of edges and notes, also accepts old SQLite backup. No cloud sync.
+New: optional online OSM map with local route overlay and stop markers, separate offline sketch, saved places with radius, selected-day manual vehicle/odometer entries, travel-only list and export filter, separate backup and restore buttons, monthly navigation, icon. The online map loads OSM tiles (viewed areas may be disclosed to service); no bulk offline downloads. GPS gaps are not bridged. Saved places and odometer data included in new JSON backups; old backups accepted. Old raw data remains unchanged. Travel-only mode does not identify vehicle vs walking; verify manually before official use. Odometer entries are manual and displayed in logbook, not allocated to individual legs.
 
-## Not implemented
-Real road map (still daily route sketch), automatic vehicle/walking detection, saved-place geofences, adaptive battery saver, dedicated official-only report, automatic reboot startup, permanent signing setup. The GPS filter remains approximate; validate against odometer. No Android SDK build or device test performed here. The included pure Java midnight/distance math test passes.
-
-## Build
-After securing V1.0 data, extract this ZIP over the existing source folder, review changes, commit and push. Workflow includes Android SDK setup. Use Actions artifacts. Do not upload actual travel data. Never uninstall solely to fix a signature mismatch.
+Not implemented: automatic vehicle recognition, smart battery saver, automatic passing towns, actual road matching. Android build and device validation required; existing tracking algorithm intentionally unchanged. OSM tile service has no availability guarantee.
