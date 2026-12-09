@@ -1,0 +1,14 @@
+package com.shashiyat.travellogbook;
+import android.content.*;import android.database.Cursor;import android.database.sqlite.*;import java.util.*;
+final class Store extends SQLiteOpenHelper {
+ Store(Context c){super(c,"travel.db",null,1);}
+ public void onCreate(SQLiteDatabase d){d.execSQL("CREATE TABLE edges(id INTEGER PRIMARY KEY, day TEXT, s INTEGER,e INTEGER,a REAL,b REAL,c REAL,d REAL,m REAL,kind TEXT,mode TEXT)");d.execSQL("CREATE INDEX by_day ON edges(day,s)");d.execSQL("CREATE TABLE notes(id INTEGER PRIMARY KEY, origin TEXT,destination TEXT,purpose TEXT)");}
+ public void onUpgrade(SQLiteDatabase d,int a,int b){}
+ void add(TrackMath.Edge edge){SQLiteDatabase db=getWritableDatabase();db.beginTransaction();try{for(TrackMath.Edge p:TrackMath.split(edge)){ContentValues v=new ContentValues();v.put("day",TrackMath.day(p.start));v.put("s",p.start);v.put("e",p.end);v.put("a",p.a);v.put("b",p.b);v.put("c",p.c);v.put("d",p.d);v.put("m",p.m);v.put("kind",p.kind);v.put("mode",p.mode);db.insertOrThrow("edges",null,v);}db.setTransactionSuccessful();}finally{db.endTransaction();}}
+ static class Leg {long id,s,e;double a,b,c,d,m;String kind,mode,origin="",destination="",purpose="";}
+ List<Leg> legs(String day){List<Leg> out=new ArrayList<>();try(Cursor q=getReadableDatabase().rawQuery("SELECT id,s,e,a,b,c,d,m,kind,mode FROM edges WHERE day=? ORDER BY s,id",new String[]{day})){Leg l=null;while(q.moveToNext()){String kind=q.getString(8),mode=q.getString(9);long s=q.getLong(1);if(l==null||!kind.equals(l.kind)||!mode.equals(l.mode)||l.e!=s){l=new Leg();l.id=q.getLong(0);l.s=s;l.a=q.getDouble(3);l.b=q.getDouble(4);l.kind=kind;l.mode=mode;out.add(l);}l.e=q.getLong(2);l.c=q.getDouble(5);l.d=q.getDouble(6);l.m+=q.getDouble(7);}}
+ for(int i=1;i+1<out.size();){Leg a=out.get(i-1),b=out.get(i),c=out.get(i+1);if(a.kind.equals("MOVE")&&b.kind.equals("STILL")&&c.kind.equals("MOVE")&&b.e-b.s<180000&&a.mode.equals(b.mode)&&b.mode.equals(c.mode)&&a.e==b.s&&b.e==c.s){a.e=c.e;a.c=c.c;a.d=c.d;a.m+=c.m;out.remove(i+1);out.remove(i);}else i++;}
+ for(Leg l:out){try(Cursor q=getReadableDatabase().rawQuery("SELECT origin,destination,purpose FROM notes WHERE id=?",new String[]{""+l.id})){if(q.moveToFirst()){l.origin=q.getString(0);l.destination=q.getString(1);l.purpose=q.getString(2);}}}return out;}
+ void note(long id,String a,String b,String p){ContentValues v=new ContentValues();v.put("id",id);v.put("origin",a);v.put("destination",b);v.put("purpose",p);getWritableDatabase().insertWithOnConflict("notes",null,v,SQLiteDatabase.CONFLICT_REPLACE);}
+ List<double[]> path(String day){List<double[]> out=new ArrayList<>();try(Cursor q=getReadableDatabase().rawQuery("SELECT a,b,c,d,kind FROM edges WHERE day=? ORDER BY s,id",new String[]{day})){while(q.moveToNext())if(q.getString(4).equals("MOVE"))out.add(new double[]{q.getDouble(0),q.getDouble(1),q.getDouble(2),q.getDouble(3)});}return out;}
+}

@@ -1,0 +1,3 @@
+package com.shashiyat.travellogbook;
+import java.time.*;
+public class TrackMathTest {public static void main(String[] args){long start=LocalDateTime.of(2026,12,9,23,59,55).atZone(TrackMath.ZONE).toInstant().toEpochMilli();TrackMath.Edge e=new TrackMath.Edge(start,start+10000,19,81,19.001,81.001,100,"MOVE","Vehicle");var p=TrackMath.split(e);if(p.size()!=2||!TrackMath.day(p.get(0).start).equals("2026-12-09")||!TrackMath.day(p.get(1).start).equals("2026-12-10")||Math.abs(p.get(0).m+p.get(1).m-100)>1e-8||p.get(0).m!=50||p.get(1).m!=50)throw new AssertionError("midnight split");if(Math.abs(TrackMath.meters(0,0,0,1)-111195)>2)throw new AssertionError("distance");System.out.println("PASS: IST midnight splitting and distance math");}}
