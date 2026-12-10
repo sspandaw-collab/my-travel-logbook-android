@@ -1,16 +1,20 @@
-# My Travel Logbook V1.3 preview
+# My Travel Logbook V1.4a preview (versionCode 5)
 
-Version code 4. Based on the V1.2 source. Same package, SQLite schema, GPS service and map implementation. Keep permanent signing key, back up current data first, re-sign the debug APK and update using adb install -r without uninstalling.
+Based on the V1.3 source. Same applicationId `com.shashiyat.travellogbook`, database file `travel.db`, SQLite schema/version 1 and signing process. No signing key is included. Stop GPS and create a JSON backup before updating; sign the new APK with the same permanent key and install with `adb install -r` (do not uninstall).
 
-New: fixed header with today’s total GPS distance (IST, refreshed every 15 seconds while visible); separate date-based daily distance viewer; same-day time range with start/end picker, copy, PDF and native XLSX. The range includes recorded MOVE distance only; partial raw edges are apportioned by elapsed time, and GPS gaps never add distance. It shows all activities, not verified vehicle-only trips. Previous-day ending odometer is suggested when start is blank, subject to manual confirmation; vehicle number stays saved and new entries retain a date-specific vehicle number. Existing CSV/PDF and backups remain supported.
+## Included in this first-stage preview
+- Conservative GNSS drift filter: precise low speed veto, two coherent motion observations before recording movement, mode changes and long gaps excluded. No external API. This can undercount slow movement or short trips and cannot guarantee zero drift. Mode changes between fixes can omit one interval. No automatic classification.
+- Manual modes: own car CG 17 KS 8857, other car, bike, walk, bus, train, other vehicle, Automatic (unclassified). Legacy Automatic/Vehicle/Official/Tour records retain their original labels; do not silently assign them to own car.
+- Persistent today's overall/own car totals, daily mode breakdown, own-car-only switch for history, daily/monthly CSV and print, time range copy/PDF/XLSX. Existing records and raw distances unchanged. Verify actual odometer before official use. Old vehicle metadata may be different; own-car time reports omit incompatible meter entries.
+- Online road-map route preview with blue path and direction arrows, numbered start/arrival and stops, and individual trip selection for overlapping routes. Gaps are not connected. Existing offline sketch remains available; map arrows are in online map view only. Basemap uses existing optional OSM public tiles, not an unlimited service; no paid API, no new online dependency. Online name lookup remains optional.
 
-Validation: standalone Java tests for distance, midnight splitting, clipping and gap exclusion; sample generated XLSX read back successfully with openpyxl. Android build and device testing are pending. Automatic vehicle recognition, battery saver, cross-date range search and changes to existing full-day export layout are not included in this preview.
+## Not included yet
+Saved whole-route library, individual other-car numbers, editing old mode classifications, offline road maps and routing/navigation, replay, Hindi navigation, battery optimization. These require further integration; no paid or quota-dependent API will be required for core functionality.
 
-## V1.2 notes
-# My Travel Logbook V1.2 preview
+## Validation
+JDK syntax parse of all Java files passed. Standalone TrackMath and MotionFilter tests passed (synthetic stationary jitter, coherent movement, walking vs car thresholds, gaps and classification). Android SDK unavailable in authoring environment: full Gradle compile, APK signing and on-device testing have not been performed. Existing GitHub Actions workflow performs tests and creates a debug APK; user must sign with permanent key. GitHub Actions is optional build infrastructure, not an app runtime dependency; its own terms/quotas may apply.
 
-Based on V1.1. Same application ID, database schema and tracking service. Version code 3. Use your existing permanent signing key locally; never commit key or GPS backups. GitHub Actions produces debug APK; re-sign before adb install -r. Stop GPS and export a JSON backup first.
-
-New: optional online OSM map with local route overlay and stop markers, separate offline sketch, saved places with radius, selected-day manual vehicle/odometer entries, travel-only list and export filter, separate backup and restore buttons, monthly navigation, icon. The online map loads OSM tiles (viewed areas may be disclosed to service); no bulk offline downloads. GPS gaps are not bridged. Saved places and odometer data included in new JSON backups; old backups accepted. Old raw data remains unchanged. Travel-only mode does not identify vehicle vs walking; verify manually before official use. Odometer entries are manual and displayed in logbook, not allocated to individual legs.
-
-Not implemented: automatic vehicle recognition, smart battery saver, automatic passing towns, actual road matching. Android build and device validation required; existing tracking algorithm intentionally unchanged. OSM tile service has no availability guarantee.
+## Device checks before relying on this preview
+1. Stop GPS in V1.3; export JSON backup separately. Update in place with original key. Confirm old day totals and saved places match.
+2. Select own car and start GPS while tablet remains still for 15–30 min. Compare start and end totals. Repeat while actually driving and compare with odometer. Test walk, other car, short trips and mode changes.
+3. Verify day total by mode, own-car-only daily/time reports, and old records remain available in all modes. Test map arrow orientation, marker labels and selecting a single journey on overlapping routes.
