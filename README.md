@@ -18,3 +18,9 @@ JDK syntax parse of all Java files passed. Standalone TrackMath and MotionFilter
 1. Stop GPS in V1.3; export JSON backup separately. Update in place with original key. Confirm old day totals and saved places match.
 2. Select own car and start GPS while tablet remains still for 15–30 min. Compare start and end totals. Repeat while actually driving and compare with odometer. Test walk, other car, short trips and mode changes.
 3. Verify day total by mode, own-car-only daily/time reports, and old records remain available in all modes. Test map arrow orientation, marker labels and selecting a single journey on overlapping routes.
+
+## V1.4b preview
+- Android system GPS + high-accuracy Fused provider (API 31+ where available); network-only fixes for diagnostics, never counted. No paid API or new library.
+- Single recording source at a time; provider changes recorded as zero-distance GAP, and original 35 m accuracy and motion filter retained. Freshness uses elapsed realtime.
+- Waiting status shows provider accuracy, age, or unavailable status. Watchdog no longer repeatedly removes listeners solely due to weak fixes.
+- Version code 6; same application ID and database schema. APK build and device tests required.
