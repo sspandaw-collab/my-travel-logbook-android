@@ -1,7 +1,7 @@
 package com.shashiyat.travellogbook;
 import android.app.*;import android.content.*;import android.content.pm.ServiceInfo;import android.location.*;import android.os.*;
 public class TrackService extends Service implements LocationListener {
- static volatile boolean running=false;static volatile String status="Stopped";static final String STOP="stop";LocationManager lm;Store db;Location prev,pendingStart,pendingEnd;String lastMode,activeSource;boolean moving;boolean requested=false;PowerManager.WakeLock wake;
+ static volatile Location liveFix;static volatile boolean running=false;static volatile String status="Stopped";static final String STOP="stop";LocationManager lm;Store db;Location prev,pendingStart,pendingEnd;String lastMode,activeSource;boolean moving;boolean requested=false;PowerManager.WakeLock wake;
  Handler monitor=new Handler(Looper.getMainLooper());long lastFix=0,lastCallback=0,lastRequest=0;String gpsInfo="no fix",fusedInfo="no fix",networkInfo="no fix",requestInfo="";
  final LocationListener gpsListener=new LocationListener(){public void onLocationChanged(Location l){receive(l,"GPS");}public void onProviderEnabled(String p){}public void onProviderDisabled(String p){gpsInfo="disabled";}public void onStatusChanged(String p,int s,Bundle b){}};
  final LocationListener fusedListener=new LocationListener(){public void onLocationChanged(Location l){receive(l,"Fused");}public void onProviderEnabled(String p){}public void onProviderDisabled(String p){fusedInfo="disabled";}public void onStatusChanged(String p,int s,Bundle b){}};
@@ -32,7 +32,7 @@ public class TrackService extends Service implements LocationListener {
  Location loc=new Location(raw);long t=System.currentTimeMillis()-age;loc.setTime(t);
  if(prev!=null&&t<=prev.getTime())return;
  if(prev!=null&&loc.getElapsedRealtimeNanos()<=prev.getElapsedRealtimeNanos())return;
- lastFix=now;activeSource=source;
+ lastFix=now;activeSource=source;liveFix=new Location(loc);
  String mode=getSharedPreferences("settings",0).getString("mode",TravelMode.UNKNOWN);String base="GPS active ("+source+") • "+Math.round(loc.getAccuracy())+" m • ";
  if(prev==null){prev=loc;lastMode=mode;status=base+"checking motion";return;}
  if(switched){flushPending();record(prev,loc,"GAP",lastMode);moving=false;prev=loc;lastMode=mode;status=base+"source changed / checking motion";return;}
@@ -47,5 +47,5 @@ public class TrackService extends Service implements LocationListener {
  public void onProviderDisabled(String provider){status="GPS disabled — no new fixes";}
  public void onProviderEnabled(String provider){status="Waiting for GPS";}
  public void onStatusChanged(String p,int s,Bundle b){}
- public void onDestroy(){running=false;monitor.removeCallbacks(watchdog);if(wake!=null&&wake.isHeld())wake.release();status="Stopped";if(lm!=null)removeRequests();if(db!=null){flushPending();db.close();}stopForeground(STOP_FOREGROUND_REMOVE);super.onDestroy();}
+ public void onDestroy(){running=false;liveFix=null;monitor.removeCallbacks(watchdog);if(wake!=null&&wake.isHeld())wake.release();status="Stopped";if(lm!=null)removeRequests();if(db!=null){flushPending();db.close();}stopForeground(STOP_FOREGROUND_REMOVE);super.onDestroy();}
 }

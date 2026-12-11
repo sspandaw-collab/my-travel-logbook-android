@@ -16,11 +16,12 @@ jobs:
       - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
       - run: |
           mkdir -p /tmp/travel-tests
-          javac -d /tmp/travel-tests app/src/main/java/com/shashiyat/travellogbook/TrackMath.java app/src/main/java/com/shashiyat/travellogbook/TravelMode.java app/src/main/java/com/shashiyat/travellogbook/MotionFilter.java tests/TrackMathTest.java tests/MotionFilterTest.java
+          javac -d /tmp/travel-tests app/src/main/java/com/shashiyat/travellogbook/TrackMath.java app/src/main/java/com/shashiyat/travellogbook/TravelMode.java app/src/main/java/com/shashiyat/travellogbook/MotionFilter.java app/src/main/java/com/shashiyat/travellogbook/RouteGeometry.java tests/RouteGeometryTest.java tests/TrackMathTest.java tests/MotionFilterTest.java
           java -cp /tmp/travel-tests com.shashiyat.travellogbook.TrackMathTest
           java -cp /tmp/travel-tests com.shashiyat.travellogbook.MotionFilterTest
+          java -cp /tmp/travel-tests com.shashiyat.travellogbook.RouteGeometryTest
       - run: gradle --no-daemon assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: MyTravelLogbook-V1.4b-preview
+          name: MyTravelLogbook-V1.5a-preview
           path: app/build/outputs/apk/debug/app-debug.apk
