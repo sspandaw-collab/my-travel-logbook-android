@@ -6,8 +6,8 @@ android {
         applicationId 'com.shashiyat.travellogbook'
         minSdk 26
         targetSdk 35
-        versionCode 12
-        versionName '1.5f-preview'
+        versionCode 13
+        versionName '1.6-preview'
     }
     buildFeatures { aidl true }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }

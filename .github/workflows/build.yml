@@ -16,15 +16,16 @@ jobs:
       - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
       - run: |
           mkdir -p /tmp/travel-tests
-          javac -d /tmp/travel-tests app/src/main/java/com/shashiyat/travellogbook/TrackMath.java app/src/main/java/com/shashiyat/travellogbook/TravelMode.java app/src/main/java/com/shashiyat/travellogbook/MotionFilter.java app/src/main/java/com/shashiyat/travellogbook/RouteGeometry.java tests/RouteGeometryTest.java tests/TrackMathTest.java tests/MotionFilterTest.java app/src/main/java/com/shashiyat/travellogbook/RoutingGpx.java tests/RoutingGpxTest.java app/src/main/java/com/shashiyat/travellogbook/RouteProgress.java tests/RouteProgressTest.java app/src/main/java/com/shashiyat/travellogbook/TurnHints.java tests/TurnHintsTest.java
+          javac -d /tmp/travel-tests app/src/main/java/com/shashiyat/travellogbook/TrackMath.java app/src/main/java/com/shashiyat/travellogbook/TravelMode.java app/src/main/java/com/shashiyat/travellogbook/MotionFilter.java app/src/main/java/com/shashiyat/travellogbook/RouteGeometry.java tests/RouteGeometryTest.java tests/TrackMathTest.java tests/MotionFilterTest.java app/src/main/java/com/shashiyat/travellogbook/RoutingGpx.java tests/RoutingGpxTest.java app/src/main/java/com/shashiyat/travellogbook/RouteProgress.java tests/RouteProgressTest.java app/src/main/java/com/shashiyat/travellogbook/TurnHints.java tests/TurnHintsTest.java app/src/main/java/com/shashiyat/travellogbook/PlaceEvents.java tests/PlaceEventsTest.java
           java -cp /tmp/travel-tests com.shashiyat.travellogbook.TrackMathTest
           java -cp /tmp/travel-tests com.shashiyat.travellogbook.MotionFilterTest
           java -cp /tmp/travel-tests com.shashiyat.travellogbook.RouteGeometryTest
           java -cp /tmp/travel-tests com.shashiyat.travellogbook.RoutingGpxTest
           java -cp /tmp/travel-tests com.shashiyat.travellogbook.RouteProgressTest
           java -cp /tmp/travel-tests com.shashiyat.travellogbook.TurnHintsTest
+          java -cp /tmp/travel-tests com.shashiyat.travellogbook.PlaceEventsTest
       - run: gradle --no-daemon assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: MyTravelLogbook-V1.5f-preview
+          name: MyTravelLogbook-V1.6-preview
           path: app/build/outputs/apk/debug/app-debug.apk
