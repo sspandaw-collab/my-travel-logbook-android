@@ -1,3 +1,11 @@
+## V1.5f — GPS defaults and full map
+
+- GPS tracking starts by default on opening the main screen, subject to precise location permission, system Location and Android foreground-service rules. A single button shows the actual running/pending state. Explicit stop (including notification Stop) is remembered across launches; tap again to resume. No boot receiver or guarantee after force-stop.
+- Daily/monthly main summary and map stop duration use total hours, minutes and seconds, without wrapping after 24 hours. No recorded data is recalculated.
+- Saved-route map opens with online tiles and GPS Follow enabled; planned routes enable Hindi voice (only when offline Hindi TTS is available) and eligible direct routes enable auto-rerouting. Checkboxes can be changed for the open screen; defaults apply again on reopening. Online tiles can use internet; offline routing itself does not require it.
+- Full map button hides the detailed settings and expands the same live map, retaining compact navigation/status text and map attribution. Use the visible return button to restore details. Normal settings scroll on smaller displays.
+- Package, database schema, signing and saved route format are unchanged. Android build and on-device UI tests are required.
+
 # My Travel Logbook V1.4a preview (versionCode 5)
 
 Based on the V1.3 source. Same applicationId `com.shashiyat.travellogbook`, database file `travel.db`, SQLite schema/version 1 and signing process. No signing key is included. Stop GPS and create a JSON backup before updating; sign the new APK with the same permanent key and install with `adb install -r` (do not uninstall).

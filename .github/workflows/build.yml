@@ -26,5 +26,5 @@ jobs:
       - run: gradle --no-daemon assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: MyTravelLogbook-V1.5e-preview
+          name: MyTravelLogbook-V1.5f-preview
           path: app/build/outputs/apk/debug/app-debug.apk

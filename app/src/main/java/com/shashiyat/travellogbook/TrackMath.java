@@ -3,6 +3,7 @@ import java.time.*;
 import java.util.*;
 final class TrackMath {
     static final ZoneId ZONE=ZoneId.of("Asia/Kolkata");
+    static String duration(long ms){long sec=Math.max(0,ms)/1000;return String.format(Locale.US,"%d h %02d min %02d sec",sec/3600,(sec/60)%60,sec%60);}
     static String day(long t){return Instant.ofEpochMilli(t).atZone(ZONE).toLocalDate().toString();}
     static long midnightAfter(long t){return Instant.ofEpochMilli(t).atZone(ZONE).toLocalDate().plusDays(1).atStartOfDay(ZONE).toInstant().toEpochMilli();}
     static double meters(double a,double b,double c,double d){double x=Math.toRadians(c-a), y=Math.toRadians(d-b); double h=Math.pow(Math.sin(x/2),2)+Math.cos(Math.toRadians(a))*Math.cos(Math.toRadians(c))*Math.pow(Math.sin(y/2),2);return 6371000*2*Math.asin(Math.sqrt(Math.min(1,h)));}
